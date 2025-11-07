@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Whistle Counter</string>
+    
+    <!-- Main Activity -->
+    <string name="current_count">Current Count: %1$d</string>
+    <string name="target_count">Target Count: %1$d</string>
+    <string name="start_monitoring">Start Monitoring</string>
+    <string name="stop_monitoring">Stop Monitoring</string>
+    <string name="reset_count">Reset Count</string>
+    <string name="monitoring_active">🎯 Listening for whistles…</string>
+    <string name="monitoring_inactive">Ready to start</string>
+    <string name="last_whistle">Last whistle: %1$s</string>
+    <string name="time_seconds_ago">%1$d seconds ago</string>
+    <string name="time_just_now">Just now</string>
+    
+    <!-- Permissions -->
+    <string name="permission_microphone_rationale">Whistle Counter needs microphone access to listen for pressure cooker whistles while you multitask.</string>
+    <string name="permission_notification_rationale">Notification permission allows the app to alert you when your target whistle count is reached, even when you\'re in another room.</string>
+    <string name="permission_denied">Whistle Counter needs microphone and notification permissions to work. Please enable them in Settings to start monitoring.</string>
+    <string name="open_settings">Open Settings</string>
+    
+    <!-- Battery Optimization -->
+    <string name="battery_optimization_title">Reliable Background Monitoring</string>
+    <string name="battery_optimization_message">To ensure Whistle Counter can detect whistles even when your screen is off or you\'re using other apps, please allow it to run in the background without battery restrictions.</string>
+    <string name="battery_optimization_button">Allow Background Use</string>
+    <string name="battery_optimization_later">Maybe Later</string>
+    
+    <!-- Notifications -->
+    <string name="notification_channel_foreground_name">Whistle Monitoring</string>
+    <string name="notification_channel_foreground_description">Shows the current whistle count while monitoring is active</string>
+    <string name="notification_channel_alerts_name">Whistle Alerts</string>
+    <string name="notification_channel_alerts_description">Important alerts when your target whistle count is reached</string>
+    <string name="notification_foreground_title">🎯 Listening for Whistles</string>
+    <string name="notification_foreground_text">Detected: %1$d / %2$d whistles</string>
+    <string name="notification_target_reached_title">🔔 Target Reached!</string>
+    <string name="notification_target_reached_text">%1$d whistles detected! Time to check your pressure cooker.</string>
+    
+    <!-- Settings -->
+    <string name="set_target_count">Set Target Count</string>
+    <string name="target_count_label">Target Count (1-20)</string>
+</resources>
