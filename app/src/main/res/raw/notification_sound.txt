@@ -1,0 +1,3 @@
+This is a placeholder for the notification sound file.
+In a real implementation, you would place an actual audio file here (e.g., notification_sound.mp3 or notification_sound.ogg).
+The sound should be a clear, attention-grabbing tone that lasts at least 3 seconds.

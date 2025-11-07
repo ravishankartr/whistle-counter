@@ -25,6 +25,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.whistlecounter.app.R
+import com.whistlecounter.app.WhistleCounterApplication
 import com.whistlecounter.app.data.SessionRepository
 import com.whistlecounter.app.data.SettingsRepository
 import com.whistlecounter.app.databinding.ActivityMainBinding
@@ -101,8 +102,19 @@ class MainActivity : AppCompatActivity() {
             
             setOnValueChangedListener { _, _, newVal ->
                 viewModel.updateTargetCount(newVal)
+                updateTargetDisplay(newVal)
             }
         }
+        
+        // Initialize target display
+        updateTargetDisplay(viewModel.state.value.targetCount)
+    }
+    
+    /**
+     * Updates the target count display
+     */
+    private fun updateTargetDisplay(targetCount: Int) {
+        binding.tvTargetDisplay.text = getString(R.string.target_of, targetCount)
     }
     
     /**
@@ -148,10 +160,10 @@ class MainActivity : AppCompatActivity() {
         // Update monitoring status
         if (state.isMonitoring) {
             binding.tvMonitoringStatus.text = getString(R.string.monitoring_active)
-            binding.statusIndicator.setBackgroundColor(Color.GREEN)
+            binding.statusIndicator.setBackgroundResource(R.drawable.bg_status_active)
         } else {
             binding.tvMonitoringStatus.text = getString(R.string.monitoring_inactive)
-            binding.statusIndicator.setBackgroundColor(ContextCompat.getColor(this, android.R.color.darker_gray))
+            binding.statusIndicator.setBackgroundResource(R.drawable.bg_status_inactive)
         }
         
         // Update button visibility

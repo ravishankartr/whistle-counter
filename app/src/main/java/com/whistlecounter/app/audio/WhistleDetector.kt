@@ -1,5 +1,6 @@
 package com.whistlecounter.app.audio
 
+import com.whistlecounter.app.data.models.WhistleEvent
 import org.jtransforms.fft.DoubleFFT_1D
 import timber.log.Timber
 import kotlin.math.sqrt
@@ -46,9 +47,9 @@ class WhistleDetector(
         
         // Implement hysteresis for threshold detection
         val detectionThreshold = if (isAboveThreshold) {
-            config.energyThreshold * 0.8 // Lower threshold for staying in detection state
+            config.energyThreshold.toDouble() * 0.8 // Lower threshold for staying in detection state
         } else {
-            config.energyThreshold // Higher threshold for entering detection state
+            config.energyThreshold.toDouble() // Higher threshold for entering detection state
         }
         
         if (normalizedEnergy >= detectionThreshold) {

@@ -172,10 +172,10 @@ class WhistleDetectionService : Service() {
             
             // Initialize audio processor with error handling callback
             audioProcessor = AudioProcessor(
-                onAudioData = { audioData ->
+                onAudioData = { audioData: ShortArray ->
                     whistleDetector?.processAudio(audioData)
                 },
-                onError = { error ->
+                onError = { error: AudioProcessor.AudioError ->
                     handleAudioError(error)
                 }
             )
